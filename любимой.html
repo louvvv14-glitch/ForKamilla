@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для Камиллочки ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+}
+
+.container{
+margin-top:60px;
+padding:20px;
+}
+
+button{
+padding:15px 25px;
+font-size:20px;
+border:none;
+border-radius:15px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+margin-top:20px;
+}
+
+#text{
+margin-top:30px;
+font-size:24px;
+min-height:60px;
+}
+
+img{
+width:240px;
+border-radius:20px;
+margin-top:20px;
+}
+
+.heart{
+position:absolute;
+animation:fall 5s linear infinite;
+font-size:25px;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Камиллочка ❤️</h1>
+<h2>Это приложение создано только для тебя</h2>
+
+<img src="Мы.jpg">
+
+<br>
+<button onclick="next()">Нажми сюда</button>
+
+<div id="text"></div>
+
+<button onclick="secret()">🔐 Секретная кнопка</button>
+
+</div>
+
+<audio id="music">
+<source src="Приятная.mp3">
+</audio>
+
+<script>
+
+let messages=[
+"Камиллочка… ты делаешь мои дни светлее ☀️",
+"С тобой даже обычные моменты — особенные",
+"Ты моя улыбка без причины 🙂",
+"И самое главное…",
+"Ты очень важна для меня ❤️"
+];
+
+let i=0;
+
+function typeText(text){
+let j=0;
+let el=document.getElementById("text");
+el.innerHTML="";
+let interval=setInterval(()=>{
+el.innerHTML+=text[j];
+j++;
+if(j>=text.length) clearInterval(interval);
+},40);
+}
+
+function next(){
+
+document.getElementById("music").play();
+
+if(i<messages.length){
+typeText(messages[i]);
+i++;
+}
+else{
+typeText("Спасибо, что ты есть в моей жизни 💖");
+}
+
+}
+
+function secret(){
+alert("Я тебя люблю ❤️");
+}
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
